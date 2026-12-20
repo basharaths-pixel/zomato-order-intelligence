@@ -31,4 +31,29 @@ Base log-odds -0.03925; maximum additive reconstruction error 4.44e-16.
 | category__missingindicator_weather_True | 0.00228 |
 | numeric__missingindicator_rating | 0.00168 |
 
-SHAP package and ETA TreeSHAP not executed. Optional flag --shap runs both if installed.
+SHAP library linear attribution executed.
+Max difference versus direct formula: 0.
+
+## ETA model — SHAP library, prediction minutes
+| Feature | Mean absolute contribution |
+|---|---:|
+| numeric__distance_km | 9.56273 |
+| category__weather_Clear | 4.41717 |
+| numeric__prep_minutes | 3.82191 |
+| numeric__hour | 0.94959 |
+| category__weather_Rain | 0.22524 |
+| category__weather_Fog | 0.17456 |
+| numeric__order_value | 0.06407 |
+| numeric__rating | 0.05313 |
+| numeric__weekday | 0.04216 |
+| numeric__promo | 0.02049 |
+| category__restaurant_type_Fast Food | 0.01628 |
+| category__city_Delhi | 0.01223 |
+| category__restaurant_type_Cafe | 0.01210 |
+| category__restaurant_type_Indian | 0.01155 |
+| category__city_Mumbai | 0.01006 |
+| category__city_Bengaluru | 0.00922 |
+| category__restaurant_type_Asian | 0.00870 |
+| category__city_Hyderabad | 0.00826 |
+| category__city_Kolkata | 0.00753 |
+| numeric__missingindicator_order_value | 0.00000 |
