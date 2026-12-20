@@ -1,8 +1,5 @@
 services:
   api:
     build: .
-    image: zomato-order-intelligence:local
     ports:
       - "8000:8000"
-    environment:
-      RANDOM_SEED: "42"

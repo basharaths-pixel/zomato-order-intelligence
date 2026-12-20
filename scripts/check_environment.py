@@ -1,9 +1,5 @@
-import sys
-import importlib.util
-
-print("Python:", sys.version)
-print("Executable:", sys.executable)
-for package in ("numpy", "pandas", "sklearn", "fastapi", "pytest"):
-    module = "sklearn" if package == "sklearn" else package
-    print(f"{package}:",
-          "installed" if importlib.util.find_spec(module) else "NOT INSTALLED")
+import sys, importlib.util
+print("Python:",sys.version)
+print("Executable:",sys.executable)
+for module in ("numpy","pandas","sklearn","fastapi","httpx","torch","sentence_transformers"):
+    print(module, "installed" if importlib.util.find_spec(module) else "NOT INSTALLED")
