@@ -4,12 +4,12 @@
 
 | Endpoint | HTTP status | p50 ms | p95 ms | p99 ms |
 |---|---:|---:|---:|---:|
-| GET / | 200 | 4.65 | 5.66 | 5.73 |
-| GET /health | 200 | 4.28 | 4.65 | 5.15 |
-| GET /info | 200 | 5.71 | 10.11 | 55.38 |
-| POST /predict/eta | 200 | 25.15 | 31.27 | 32.69 |
-| POST /predict/cancellation_risk | 200 | 13.20 | 14.38 | 14.41 |
-| POST /support/answer | 200 | 11.40 | 13.22 | 14.44 |
+| GET / | 200 | 4.98 | 6.05 | 6.45 |
+| GET /health | 200 | 5.29 | 8.41 | 48.30 |
+| GET /info | 200 | 5.99 | 6.26 | 6.56 |
+| POST /predict/eta | 200 | 20.69 | 25.39 | 25.82 |
+| POST /predict/cancellation_risk | 200 | 13.69 | 14.74 | 15.98 |
+| POST /support/answer | 200 | 10.94 | 12.03 | 12.30 |
 
 20 timed in-process requests per endpoint after one warm-up. Includes TestClient overhead; not live-network latency or a production SLA.
 
@@ -19,5 +19,7 @@
 | customer_model.joblib | 375568 |
 | drift_reference.joblib | 116374 |
 | eta_model.joblib | 1811418 |
+| neural_challenger.pt | 8589 |
+| neural_preprocessor.joblib | 2063 |
 | recommendation_model.joblib | 659170 |
 | triage_model.joblib | 18878 |
