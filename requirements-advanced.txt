@@ -1,2 +1,3 @@
 -r requirements-neural.txt
-sentence-transformers>=3,<6
+-r requirements-rag.txt
+-r requirements-explainability.txt

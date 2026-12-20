@@ -32,7 +32,10 @@ Generator refuses to overwrite raw files. run_all skips generation if orders.csv
 .\.venv\Scripts\python.exe -m scripts.part_b_neural_challenger
 ```
 This runs a real PyTorch challenger, saves weights and preprocessing, and writes a report. PyTorch is an optional install, separate from the core offline pipeline. It is not shipped with the ZIP.
-MiniLM optional: install requirements-advanced.txt and set `$env:ENABLE_MINILM='1'` before starting Uvicorn. This requires first-time model download and additional memory. Default retrieval is offline TF-IDF, not Chroma, BM25, a cross-encoder or generative LLM. No network service or API key required for the core.
+MiniLM optional: install requirements-rag.txt and set `$env:ENABLE_MINILM='1'` before starting Uvicorn. This requires first-time model download and additional memory. The advanced upgrade defaults to offline BM25 + word/character TF-IDF hybrid retrieval. Optional MiniLM, Chroma, cross-encoder and local Ollama policy selection are described in ADVANCED_SETUP.md. No network service or API key required for the offline core.
+
+## Advanced upgrade
+Run `python -m scripts.run_advanced` once the core artifacts are generated. It preserves the existing PyTorch files, evaluates BM25 hybrid retrieval, compares four recommenders, computes linear interventional attributions, tests delayed-label drift and records local model sizes. See [ADVANCED_SETUP.md](ADVANCED_SETUP.md) for exact Windows commands and optional local LLM, Chroma, cross-encoder, SHAP and XGBoost. The advanced baseline is tested offline; external model dependencies and Docker are not verified in the build environment.
 
 ## Data dictionary
 All files reside under data/raw. The seed is 2026; model seeds are 42. Generator writes six CSV and two JSON files.
@@ -90,7 +93,7 @@ The delivered reports were produced by a verified Python 3.12 run:
 - 120 anomalies flagged; F1 0.733 against the injected labels.
 - Recommender hit@10 1.78% on sparse random interactions (weak; not a commercial result).
 - Paraphrased synthetic policy retrieval hit@3 77.8%; correct top policy cited 50.0%; refusal tests 2/2.
-- Six API routes responded with HTTP 200 for valid input, and six unit/integration tests passed.
+- Six required API routes responded with HTTP 200 for valid input; the initial version passed six tests, and the advanced offline upgrade passed twelve.
 - Core release gates passed; no claim of actual production readiness.
 
 ## Reports and model artifacts
@@ -113,9 +116,16 @@ docker run --rm -p 127.0.0.1:8000:8000 ordermind-demo
 ```
 The image trains the core models using synthetic data during build. Docker build must be verified on a Docker-enabled machine; no external model downloads needed for core.
 
+## Advanced measured reports
+- `reports/advanced_rag_evaluation.md`: baseline versus BM25 hybrid
+- `reports/recommendation_evaluation.md`: positive holdout, popularity/content/collaborative/hybrid comparison
+- `reports/model_explainability.md`: linear interventional attributions; optional library SHAP
+- `reports/advanced_monitoring.md`: delayed-label performance, city fairness, gate diagnostics
+- `reports/model_manifest.md`: locally generated size and digest inventory
+
 ## Submission caveats
 - Use instructor-approved visibility and data policy; written guidance is contradictory.
-- Core pipeline uses scikit-learn; no XGBoost or SHAP required for the demo (permutation importance used).
-- PyTorch and MiniLM optional, not required for the offline demo. No actual LLM generation, Chroma, BM25 or cross-encoder in core.
+- Core pipeline uses scikit-learn. Optional XGBoost challenger and SHAP library evaluation are provided, with exact linear attribution and permutation importance available offline. Optional package-level tests are not claimed until a local run succeeds.
+- PyTorch and external MiniLM/Chroma/cross-encoder/Ollama are optional installs. The advanced default is BM25 + TF-IDF hybrid. Ollama output is restricted to validated policy quotations, not unrestricted generation. External components must be exercised locally before claiming results.
 - No real commercial performance, complete security/moderation, production fairness or production readiness claimed.
 - Only a genuine Git history over real work days meets the 12-commits/8-days rule. Do not backdate.
